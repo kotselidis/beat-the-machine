@@ -1,0 +1,10 @@
+{
+  "catalogs": {},
+  "aliases": {
+    "beat": {
+      "script-ref": "BeatTheMachine.java",
+      "description": "Draw a forecast and play against four AI models. Java on the GPU: Quarkus, jitCast, TornadoVM"
+    }
+  },
+  "templates": {}
+}

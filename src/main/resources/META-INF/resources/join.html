@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Beat the Machine</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="phone">
+<main id="enter">
+  <h2>Beat the Machine</h2>
+  <p>Draw what happens next, together with the room and against four AI models.</p>
+  <form id="form">
+    <input id="name" maxlength="16" placeholder="Your name on the big screen" aria-label="Your name on the big screen" autocomplete="off" enterkeyhint="go">
+    <p id="trouble" role="alert"></p>
+    <button class="main">Join</button>
+  </form>
+</main>
+<main id="play" hidden>
+  <div class="question with-clock"><div><h2 id="title"></h2><p id="hint"></p></div><p id="clock" class="small" hidden></p></div>
+  <div class="stage" id="stage" hidden><canvas id="chart" aria-label="The past on the left. Draw the future on the right."></canvas></div>
+  <p id="said" aria-live="polite"></p>
+  <button id="go" class="main" hidden disabled></button>
+</main>
+<script type="module" src="join.js"></script>
+</body>
+</html>

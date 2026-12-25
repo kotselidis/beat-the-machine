@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Beat the Machine</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%23101a24'/><path d='M4 20l6-7 5 5 4-6' stroke='%23b9c7d3' stroke-width='3' fill='none'/><path d='M19 12l9 9' stroke='%23ffd23f' stroke-width='3'/></svg>">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>Beat the Machine</h1>
+  <nav>
+    <button id="to-game" aria-pressed="true">Play</button>
+    <button id="to-room" aria-pressed="false">With the room</button>
+    <button id="to-wall" aria-pressed="false">1,115 shops</button>
+  </nav>
+</header>
+
+<main id="game">
+  <div class="question">
+    <h2 id="title">Waking the models</h2>
+    <p id="hint"></p>
+  </div>
+  <div class="stage"><canvas id="chart" aria-label="The past on the left. Draw the future on the right."></canvas></div>
+  <div class="below">
+    <ol id="board" class="board" aria-live="polite"></ol>
+    <div class="actions">
+      <p id="verdict" class="verdict" aria-live="polite"></p>
+      <button id="go" class="main" disabled>Lock it in</button>
+      <p id="tally" class="tally"></p>
+    </div>
+  </div>
+</main>
+
+<main id="room" hidden>
+  <div class="question with-clock">
+    <div><h2 id="room-title">Play together</h2><p id="room-hint"></p></div>
+    <p id="clock" hidden></p>
+  </div>
+  <div class="lobby" id="lobby">
+    <div class="join"><img id="qr" alt="QR code to join" src="/api/room/qr.svg"><p>Scan to join, or open<br><b id="address"></b></p></div>
+    <div class="who"><h3 id="people"></h3><ul id="names"></ul></div>
+  </div>
+  <div class="stage" id="room-stage" hidden><canvas id="room-chart" aria-label="The round that the room is playing"></canvas></div>
+  <div class="below">
+    <ol id="room-board" class="board"></ol>
+    <div class="actions">
+      <div id="corner" hidden><img alt="QR code to join" src="/api/room/qr.svg"></div>
+      <div id="best"></div>
+      <p id="room-verdict" class="verdict" aria-live="polite"></p>
+      <button id="room-go" class="main">Start</button>
+      <p id="room-tally" class="tally"></p>
+    </div>
+  </div>
+</main>
+
+<main id="wall" hidden>
+  <div class="question">
+    <h2 id="day">&nbsp;</h2>
+    <p>Every tile is a real drugstore. Each day, all of them get a new forecast for the next four weeks, graded against what they really sold.</p>
+  </div>
+  <div class="numbers">
+    <div><b id="speed">–</b><span>forecasts a second, on this GPU</span></div>
+    <div><b id="error">–</b><span id="error-of">average error</span></div>
+    <div><b id="better">–</b><span>of shops forecast better than “same as last week”</span></div>
+    <div><b id="inside">–</b><span>of days inside the band that should hold 80%</span></div>
+  </div>
+  <div class="stage"><canvas id="tiles" aria-label="1,115 small charts, one for each shop"></canvas><canvas id="lens" hidden></canvas></div>
+  <p class="key"><i class="scale"></i> close to the truth, to far off. Point at a shop to look closer. <button id="pause">Pause</button> <span id="made"></span></p>
+</main>
+<script type="module" src="game.js"></script>
+<script type="module" src="room.js"></script>
+<script type="module" src="wall.js"></script>
+</body>
+</html>
