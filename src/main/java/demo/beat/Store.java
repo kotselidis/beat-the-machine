@@ -5,6 +5,7 @@ import java.net.URI;
 import java.net.http.HttpClient;
 import java.net.http.HttpRequest;
 import java.net.http.HttpResponse.BodyHandlers;
+import java.nio.channels.FileChannel;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.StandardCopyOption;
@@ -79,6 +80,21 @@ final class Store {
 
     /** Downloads what is not here yet. An interrupted download goes on where it stopped. */
     void fill(Consumer<String> doing) throws IOException, InterruptedException {
+        if (ITEMS.stream().allMatch(this::here)) {
+            return;
+        }
+        Files.createDirectories(folder);
+        try (var file = FileChannel.open(folder.resolve("lock"), StandardOpenOption.CREATE, StandardOpenOption.WRITE)) {
+            var lock = file.tryLock();
+            if (lock == null) {
+                doing.accept("Waiting for another start of the demo to finish its downloads");
+                lock = file.lock();
+            }
+            fetch(doing);
+        }
+    }
+
+    private void fetch(Consumer<String> doing) throws IOException, InterruptedException {
         var missing = ITEMS.stream().filter(i -> !here(i)).toList();
         long all = missing.stream().mapToLong(Item::size).sum();
         long done = 0;
