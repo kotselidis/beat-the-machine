@@ -2,7 +2,11 @@
 
 A line stops in the middle. Draw what happens next, and play against four foundation models for time series, from Datadog, Mistral AI, Amazon and Google. They see exactly the history that you see (on a phone, more of it than fits). Then the truth comes in, hour by hour, and the board shows who was closest.
 
+![One round: the yellow line against four models, and the truth in white](media/round.jpg)
+
 Behind the last button, 1,115 real drugstores get a new forecast for the next four weeks, every day of a year and a half, graded against what they really sold. Watch what Christmas does to them.
+
+![1,115 shops, each with its forecast, and one of them up close](media/shops.jpg)
 
 With an audience, everybody plays the same round on their phone. The big screen shows all the lines, and "The room", which is the middle of them, plays against the models too.
 
@@ -27,7 +31,7 @@ git clone https://github.com/kotselidis/beat-the-machine && cd beat-the-machine
 jbang beat
 ```
 
-Then open http://localhost:8110. JBang fetches JDK 25 if you do not have it, and TornadoVM comes from Maven Central; there is no SDK to install.
+When it is ready, the terminal says so: open http://localhost:8110. JBang fetches JDK 25 if you do not have it, and TornadoVM comes from Maven Central; there is no SDK to install.
 
 The first start downloads the models and the recordings, 1.26 GB, from Hugging Face into `~/.cache/beat-the-machine`. If that is interrupted, the next start goes on from there. Later starts take a few seconds and need no network.
 

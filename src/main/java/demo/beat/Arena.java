@@ -72,7 +72,8 @@ public class Arena {
                 wall = new Wall(Recordings.shops(store), crowd);
                 wall.step();
                 ready = true;
-                LOG.infof("Ready in %.1f s. Open http://localhost:%d", (System.nanoTime() - begin) / 1e9, port);
+                LOG.infof("Ready in %.1f s", (System.nanoTime() - begin) / 1e9);
+                System.out.printf("%nOpen http://localhost:%d in your browser%n%n", port);
             } catch (Throwable t) {
                 problem = String.valueOf(t.getMessage());
                 LOG.error("The models did not start", t);
