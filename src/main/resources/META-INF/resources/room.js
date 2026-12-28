@@ -7,6 +7,8 @@ let state = null, seen = 0, result = null, stop = null, busy = false
 const chart = createChart($('room-chart'), { watch: true, step: n => board($('room-board'), result, n, state.card.unit), end: finish })
 const clock = countdown(left => { $('clock').textContent = left })
 
+listen('/here', () => { }) // as long as a page holds this line, the server stays
+
 const people = n => n === 1 ? '1 person' : `${n} people`
 
 function hear(news) {

@@ -17,6 +17,8 @@
 //SOURCES src/main/java/demo/beat/Gate.java
 //SOURCES src/main/java/demo/beat/Gpu.java
 //SOURCES src/main/java/demo/beat/Grader.java
+//SOURCES src/main/java/demo/beat/HereSocket.java
+//SOURCES src/main/java/demo/beat/Leave.java
 //SOURCES src/main/java/demo/beat/Main.java
 //SOURCES src/main/java/demo/beat/Recordings.java
 //SOURCES src/main/java/demo/beat/Room.java
@@ -97,4 +99,4 @@
 //FILES META-INF/resources/wall.js=src/main/resources/META-INF/resources/wall.js
 //FILES application.properties=src/main/resources/application.properties
 //COMPILE_OPTIONS -parameters
-//RUNTIME_OPTIONS --enable-native-access=ALL-UNNAMED -XX:MaxDirectMemorySize=16g
+//RUNTIME_OPTIONS --enable-native-access=ALL-UNNAMED -XX:MaxDirectMemorySize=16g --add-opens java.base/java.lang=ALL-UNNAMED

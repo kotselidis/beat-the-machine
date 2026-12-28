@@ -33,6 +33,8 @@ jbang beat
 
 When it is ready, the terminal says so: open http://localhost:8110. JBang fetches JDK 25 if you do not have it, and TornadoVM comes from Maven Central; there is no SDK to install.
 
+To end it, close the page: a few seconds later the server stops too. Phones do not count, so keep the page open on the computer. Ctrl+C in the terminal works as well, and `KEEP=true` keeps the server running without a page.
+
 The first start downloads the models and the recordings, 1.26 GB, from Hugging Face into `~/.cache/beat-the-machine`. If that is interrupted, the next start goes on from there. Later starts take a few seconds and need no network.
 
 `PORT` changes the port, `STORE` the folder for the downloads, and `GPU_MEMORY` how much memory the GPU may use (8GB).
